@@ -1,0 +1,66 @@
+{
+  "name": "k2ools-commons",
+  "version": "0.1.0",
+  "description": "Shared code of the k2ools Kubernetes terminal tools (unklog, kdiag): kubeconfig connection, pod and workload lookup, shell completion, connection help and the pod picker.",
+  "keywords": [
+    "kubernetes",
+    "k8s",
+    "k2ools",
+    "cli",
+    "tui",
+    "ink"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Soft2-Labs/k2ools-commons.git"
+  },
+  "homepage": "https://github.com/Soft2-Labs/k2ools-commons#readme",
+  "bugs": {
+    "url": "https://github.com/Soft2-Labs/k2ools-commons/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "default": "./dist/ui/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@kubernetes/client-node": "^2.0.2"
+  },
+  "peerDependencies": {
+    "ink": ">=6",
+    "react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "ink": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "ink": "^8.0.0",
+    "react": "^19.3.1",
+    "typescript": "^7.0.2"
+  }
+}
